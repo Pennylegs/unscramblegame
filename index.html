@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Unscramble Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1 class="title">Country Unscramble</h1>
+      <p class="subtitle">How well do you know the world's countries?</p>
+      <div class="globe-icon">&#127758;</div>
+
+      <div class="difficulty-select">
+        <h3>Select Difficulty</h3>
+        <div class="difficulty-buttons">
+          <button class="btn difficulty-btn selected" data-difficulty="easy">
+            <span class="diff-label">Easy</span>
+            <span class="diff-desc">Common countries + continent hint</span>
+          </button>
+          <button class="btn difficulty-btn" data-difficulty="medium">
+            <span class="diff-label">Medium</span>
+            <span class="diff-desc">More countries + region hint</span>
+          </button>
+          <button class="btn difficulty-btn" data-difficulty="hard">
+            <span class="diff-label">Hard</span>
+            <span class="diff-desc">All countries + no free hints</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-large">Start Game</button>
+
+      <div class="high-score-display">
+        <span>Best Score: <strong id="best-score">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <div class="header-item">
+          <span class="header-label">Score</span>
+          <span id="score" class="header-value">0</span>
+        </div>
+        <div class="header-item">
+          <span class="header-label">Round</span>
+          <span id="round" class="header-value">1/10</span>
+        </div>
+        <div class="header-item">
+          <span class="header-label">Time</span>
+          <span id="timer" class="header-value">30</span>
+        </div>
+        <div class="header-item">
+          <span class="header-label">Streak</span>
+          <span id="streak" class="header-value">0</span>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <div class="scrambled-word-container">
+          <p class="prompt-text">Unscramble this country name:</p>
+          <div id="scrambled-letters" class="scrambled-letters"></div>
+        </div>
+
+        <div class="hint-area">
+          <div id="hint-text" class="hint-text hidden"></div>
+          <button id="hint-btn" class="btn btn-hint">
+            <span>Show Hint</span>
+            <span class="hint-cost">(-50 pts)</span>
+          </button>
+        </div>
+
+        <div class="answer-area">
+          <input
+            type="text"
+            id="answer-input"
+            class="answer-input"
+            placeholder="Type your answer..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="submit-btn" class="btn btn-primary">Submit</button>
+        </div>
+
+        <div id="skip-area" class="skip-area">
+          <button id="skip-btn" class="btn btn-skip">Skip (-25 pts)</button>
+        </div>
+
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+      <h2 class="results-title">Game Over!</h2>
+      <div id="results-summary" class="results-summary"></div>
+      <div id="results-list" class="results-list"></div>
+      <div class="results-actions">
+        <button id="play-again-btn" class="btn btn-primary btn-large">Play Again</button>
+        <button id="back-to-menu-btn" class="btn btn-secondary">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="countries.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
